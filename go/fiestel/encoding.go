@@ -31,4 +31,12 @@ func main()  {
 	fmt.Println(uFirstSbox)
 	fmt.Println(uLastSbox)
 
+	for j := 0; j < len(uFirstSbox); j++ {
+		//uFirstSbox[dv]
+		
+		fmt.Println(uLastSbox[j * 2 - j])
+		fmt.Println(uFirstSbox[j * 2 - j])
+
+	}
+
 }
