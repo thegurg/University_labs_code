@@ -5,14 +5,21 @@ import "fmt"
 func main()  {
 	//var sbox = []int{2,0,6,5,1,7,3,4}
 	//fmt.Println(sbox)
-	plaintext := [12]int{0,1,0,1,1,0,1,0,1,0,0,1}
+	plaintext := [12]byte{0,1,0,1,1,0,1,0,1,0,0,1}
+	key := [12]byte{1,0,1,0,1,0,1,1,0,0,1,1}
 
-    pervie := plaintext[0:6]
+    //l0 := plaintext[0:6]
+	r0 := plaintext[6:12]
 
-	posledniye := plaintext[6:12]
+	k1 := key[:6]
+	//k2 := key[6:12]
 
-	fmt.Println(pervie)
+	for i := 0; i < len(k1); i++ {
+		u_bytes := k1[i] ^ r0[i]
 
-	fmt.Println(posledniye)
+		fmt.Print(u_bytes)
+	}
+
+	fmt.Println()
 
 }
