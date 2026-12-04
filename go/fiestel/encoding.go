@@ -22,15 +22,13 @@ func main()  {
 		uBytes := k1[i] ^ r0[i]
 
 		u1 = append(u1, uBytes )
-		uFirstSbox := u1[:3]
-		uLastSbox := u1[3:6]
-		println(uFirstSbox)
-		println(uLastSbox)
+		
 	}
 	fmt.Println(u1)
 	
 	uFirstSbox := u1[:3]
 	uLastSbox := u1[3:6]
-	println(uFirstSbox)
-	println(uLastSbox)
+	fmt.Println(uFirstSbox)
+	fmt.Println(uLastSbox)
+
 }
