@@ -5,7 +5,7 @@ import (
 )
 
 func main()  {
-	//var sbox = []int{2,0,6,5,1,7,3,4}
+	var sbox = []int{2,0,6,5,1,7,3,4}
 	//fmt.Println(sbox)
 	plaintext := [12]byte{0,1,0,1,1,0,1,0,1,0,0,1}
 	key := [12]byte{1,0,1,0,1,0,1,1,0,0,1,1}
@@ -31,18 +31,20 @@ func main()  {
 	fmt.Println(uFirstSbox)
 	fmt.Println(uLastSbox)
 
+	n1 := 0
+	n2 := 0
+
 	for j := 0; j < len(uFirstSbox); j++ {
 		
-			//bullshit := uFirstSbox[j * 2 + j]
-			//dogshit := uLastSbox[j * 2 + j]
-
-			bullshit := uFirstSbox[j] + uFirstSbox[j]
-			dogshit := uLastSbox[j] + uLastSbox[j]
-
-
-			fmt.Println(bullshit)
-			fmt.Println(dogshit)
+		n1 = n1*2 + int(uFirstSbox[j])
+		n2 = n2*2 + int(uLastSbox[j])
 
 	}
+	//fmt.Println(n1)
+	//fmt.Println(n2)
+	fmt.Println(sbox[n1])
+	fmt.Println(sbox[n2])
+
+
 
 }
