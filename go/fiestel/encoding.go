@@ -32,10 +32,16 @@ func main()  {
 	fmt.Println(uLastSbox)
 
 	for j := 0; j < len(uFirstSbox); j++ {
-		//uFirstSbox[dv]
 		
-		fmt.Println(uLastSbox[j * 2 - j])
-		fmt.Println(uFirstSbox[j * 2 - j])
+			//bullshit := uFirstSbox[j * 2 + j]
+			//dogshit := uLastSbox[j * 2 + j]
+
+			bullshit := uFirstSbox[j] + uFirstSbox[j]
+			dogshit := uLastSbox[j] + uLastSbox[j]
+
+
+			fmt.Println(bullshit)
+			fmt.Println(dogshit)
 
 	}
 
