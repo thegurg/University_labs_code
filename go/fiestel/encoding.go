@@ -4,12 +4,8 @@ import (
 	"fmt"
 )
 
-func fiestelFunc()  {
-	var sbox = []int{2,0,6,5,1,7,3,4}
-	//fmt.Println(sbox)
-	plaintext := [12]byte{0,1,0,1,1,0,1,0,1,0,0,1}
-	key := [12]byte{1,0,1,0,1,0,1,1,0,0,1,1}
-
+func fiestelFunc(sbox []int , plaintext []byte , key []byte )  {
+	
     //l0 := plaintext[0:6]
 	r0 := plaintext[6:12]
 
@@ -40,8 +36,6 @@ func fiestelFunc()  {
 		n2 = n2*2 + int(uLastSbox[j])
 
 	}
-	//fmt.Println(n1)
-	//fmt.Println(n2)
 	s1 := sbox[n1]
 	s2 := sbox[n2]
 
@@ -90,5 +84,10 @@ func fiestelFunc()  {
 }
 
 func main(){
-	fiestelFunc()
+	plaintext1 := []byte{0,1,0,1,1,0,1,0,1,0,0,1}
+	sbox1 := []int{2,0,6,5,1,7,3,4}
+	key1 := []byte{1,0,1,0,1,0,1,1,0,0,1,1}
+
+
+	fiestelFunc(sbox1 , plaintext1 , key1)
 }
