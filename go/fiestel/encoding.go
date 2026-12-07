@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func main()  {
+func fiestelFunc()  {
 	var sbox = []int{2,0,6,5,1,7,3,4}
 	//fmt.Println(sbox)
 	plaintext := [12]byte{0,1,0,1,1,0,1,0,1,0,0,1}
@@ -74,4 +74,21 @@ func main()  {
 
 	fmt.Println(sboxed)
 
+	sboxedSlice1 := sboxed[:2]
+	sboxedSlice2 := sboxed[2:6]
+
+	rotl2 := []byte{}
+
+	//sboxed = append(sboxed, sboxedSlice1...)
+	//sboxed = append(sboxed, sboxedSlice2...)
+
+	rotl2 = append(rotl2, sboxedSlice2...)
+	rotl2 = append(rotl2, sboxedSlice1...)
+
+	fmt.Println("after ROTL2 ",rotl2)
+
+}
+
+func main(){
+	fiestelFunc()
 }
