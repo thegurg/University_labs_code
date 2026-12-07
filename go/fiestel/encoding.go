@@ -42,9 +42,36 @@ func main()  {
 	}
 	//fmt.Println(n1)
 	//fmt.Println(n2)
-	fmt.Println(sbox[n1])
-	fmt.Println(sbox[n2])
+	s1 := sbox[n1]
+	s2 := sbox[n2]
+
+	fmt.Println(s1)
+	fmt.Println(s2)
+
+	results1 := make([]byte, 3)
+	results2 := make([]byte, 3)
+
+	for x := 2; x >= 0; x-- {
+		
+		s1ToByte := s1 % 2
+		s1 = s1 / 2
+
+		s2ToByte := s2 % 2
+		s2 = s2 / 2
+
+		results1[x] = byte(s1ToByte)
+		results2[x] = byte(s2ToByte)
 
 
+	}
+	fmt.Println(results1)
+	fmt.Println(results2)
+
+	sboxed := []byte{}
+
+	sboxed = append(sboxed, results1... ,)
+	sboxed = append(sboxed, results2... ,)
+
+	fmt.Println(sboxed)
 
 }
