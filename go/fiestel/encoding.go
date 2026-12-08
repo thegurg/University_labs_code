@@ -4,24 +4,24 @@ import (
 	"fmt"
 )
 
-func fiestelFunc(sbox []int , plaintext []byte , key []byte ) []byte  {
-	
-    //l0 := plaintext[0:6]
-	r0 := plaintext[6:12]
+func fiestelFunc(sbox []int, r0 []byte, k1 []byte) []byte {
+
+	//l0 := plaintext[0:6]
+	//r0 := plaintext[6:12]
 
 	var u1 = []byte{}
 
-	k1 := key[:6]
+	//k1 := key[:6]
 	//k2 := key[6:12]
 
 	for i := 0; i < len(k1); i++ {
 		uBytes := k1[i] ^ r0[i]
 
-		u1 = append(u1, uBytes )
-		
+		u1 = append(u1, uBytes)
+
 	}
 	fmt.Println(u1)
-	
+
 	uFirstSbox := u1[:3]
 	uLastSbox := u1[3:6]
 	fmt.Println(uFirstSbox)
@@ -31,7 +31,7 @@ func fiestelFunc(sbox []int , plaintext []byte , key []byte ) []byte  {
 	n2 := 0
 
 	for j := 0; j < len(uFirstSbox); j++ {
-		
+
 		n1 = n1*2 + int(uFirstSbox[j])
 		n2 = n2*2 + int(uLastSbox[j])
 
@@ -46,7 +46,7 @@ func fiestelFunc(sbox []int , plaintext []byte , key []byte ) []byte  {
 	results2 := make([]byte, 3)
 
 	for x := 2; x >= 0; x-- {
-		
+
 		s1ToByte := s1 % 2
 		s1 = s1 / 2
 
@@ -56,15 +56,14 @@ func fiestelFunc(sbox []int , plaintext []byte , key []byte ) []byte  {
 		results1[x] = byte(s1ToByte)
 		results2[x] = byte(s2ToByte)
 
-
 	}
 	fmt.Println(results1)
 	fmt.Println(results2)
 
 	sboxed := []byte{}
 
-	sboxed = append(sboxed, results1... ,)
-	sboxed = append(sboxed, results2... ,)
+	sboxed = append(sboxed, results1...)
+	sboxed = append(sboxed, results2...)
 
 	fmt.Println(sboxed)
 
@@ -79,17 +78,23 @@ func fiestelFunc(sbox []int , plaintext []byte , key []byte ) []byte  {
 	rotl2 = append(rotl2, sboxedSlice2...)
 	rotl2 = append(rotl2, sboxedSlice1...)
 
-	fmt.Println("after ROTL2 ",rotl2)
+	//fmt.Println("after ROTL2 ",rotl2)
 
 	return rotl2
 
 }
 
-func main(){
-	plaintext1 := []byte{0,1,0,1,1,0,1,0,1,0,0,1}
-	sbox1 := []int{2,0,6,5,1,7,3,4}
-	key1 := []byte{1,0,1,0,1,0,1,1,0,0,1,1}
+func main() {
+	plaintext1 := []byte{0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1}
+	sbox1 := []int{2, 0, 6, 5, 1, 7, 3, 4}
+	key1 := []byte{1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1}
 
+	k1 := key1[:6]
 
-	fiestelFunc(sbox1 , plaintext1 , key1)
+	r0 := plaintext1[6:12]
+
+	result := fiestelFunc(sbox1, r0, k1)
+	//fiestelFunc(sbox1 , plaintext1 , key1)
+	fmt.Println("this is fresult", result)
+	//l(n) = r{n-1}
 }
