@@ -4,10 +4,7 @@ import (
 	"fmt"
 )
 
-func fiestelFunc(sbox []int, r0 []byte, k1 []byte) []byte {
-
-	//l0 := plaintext[0:6]
-	//r0 := plaintext[6:12]
+func fiestelFunc(sbox []int, r0 []byte, k1 []byte, l0 []byte) []byte {
 
 	var u1 = []byte{}
 
@@ -80,6 +77,19 @@ func fiestelFunc(sbox []int, r0 []byte, k1 []byte) []byte {
 
 	//fmt.Println("after ROTL2 ",rotl2)
 
+	l1 := r0
+
+	r1 := []byte{}
+
+	for y := 0; y < len(l0); y++ {
+		z := l0[y] ^ rotl2[y]
+
+		r1 = append(r1, z)
+
+	}
+
+	fmt.Println("l1 is = ", l1, ",  r1 is = ", r1)
+
 	return rotl2
 
 }
@@ -92,9 +102,13 @@ func main() {
 	k1 := key1[:6]
 
 	r0 := plaintext1[6:12]
+	l0 := plaintext1[:6]
 
-	result := fiestelFunc(sbox1, r0, k1)
+	result := fiestelFunc(sbox1, r0, k1, l0)
 	//fiestelFunc(sbox1 , plaintext1 , key1)
 	fmt.Println("this is fresult", result)
+
+	//fmt.Println(l0)
+
 	//l(n) = r{n-1}
 }
