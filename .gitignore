@@ -3,3 +3,4 @@ rust/sbox-ddt/target/
 rust/sbox-ddt/.vscode/
 zig/ddt/.zig-cache/
 zig/ddt/zig-out/
+rust/fiestel/target/
