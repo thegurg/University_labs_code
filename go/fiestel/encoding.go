@@ -8,9 +8,6 @@ func fiestelFunc(sbox []int, r0 []byte, k1 []byte, l0 []byte) []byte {
 
 	var u1 = []byte{}
 
-	//k1 := key[:6]
-	//k2 := key[6:12]
-
 	for i := 0; i < len(k1); i++ {
 		uBytes := k1[i] ^ r0[i]
 
@@ -33,6 +30,7 @@ func fiestelFunc(sbox []int, r0 []byte, k1 []byte, l0 []byte) []byte {
 		n2 = n2*2 + int(uLastSbox[j])
 
 	}
+
 	s1 := sbox[n1]
 	s2 := sbox[n2]
 
@@ -54,6 +52,7 @@ func fiestelFunc(sbox []int, r0 []byte, k1 []byte, l0 []byte) []byte {
 		results2[x] = byte(s2ToByte)
 
 	}
+
 	fmt.Println(results1)
 	fmt.Println(results2)
 
@@ -69,13 +68,8 @@ func fiestelFunc(sbox []int, r0 []byte, k1 []byte, l0 []byte) []byte {
 
 	rotl2 := []byte{}
 
-	//sboxed = append(sboxed, sboxedSlice1...)
-	//sboxed = append(sboxed, sboxedSlice2...)
-
 	rotl2 = append(rotl2, sboxedSlice2...)
 	rotl2 = append(rotl2, sboxedSlice1...)
-
-	//fmt.Println("after ROTL2 ",rotl2)
 
 	l1 := r0
 
@@ -95,6 +89,7 @@ func fiestelFunc(sbox []int, r0 []byte, k1 []byte, l0 []byte) []byte {
 }
 
 func main() {
+
 	plaintext1 := []byte{0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1}
 	sbox1 := []int{2, 0, 6, 5, 1, 7, 3, 4}
 	key1 := []byte{1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1}
@@ -105,10 +100,7 @@ func main() {
 	l0 := plaintext1[:6]
 
 	result := fiestelFunc(sbox1, r0, k1, l0)
-	//fiestelFunc(sbox1 , plaintext1 , key1)
+
 	fmt.Println("this is fresult", result)
 
-	//fmt.Println(l0)
-
-	//l(n) = r{n-1}
 }
